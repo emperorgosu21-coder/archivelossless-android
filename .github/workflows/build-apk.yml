@@ -40,10 +40,12 @@ jobs:
 
       - name: Verify Gradle configuration
         run: |
-          echo "===== SETTINGS FILE ====="
-          cat settings.gradle.kts
-          echo "===== ROOT BUILD FILE ====="
-          cat build.gradle.kts
+          echo "===== CURRENT DIRECTORY ====="
+          pwd
+          echo "===== ROOT FILES ====="
+          ls -la
+          echo "===== FIND SETTINGS ====="
+          find . -name settings.gradle.kts
 
       - name: Build APK
         run: gradle assembleDebug
