@@ -244,7 +244,7 @@ private suspend fun searchMusic(query: String): List<Track> =
 
         try {
             connection.connectTimeout = 20000
-            connection.readTimeout = 30000
+            connection.readTimeout = 90000
 
             val response = connection.inputStream
                 .bufferedReader()
